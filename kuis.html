@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Gaya Belajar — BelajarPas</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="quiz-body">
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="./index.html" class="brand">Belajar<span>Pas</span></a>
+      <a href="./index.html" class="btn btn-outline btn-sm">Kembali ke Beranda</a>
+    </div>
+  </header>
+
+  <main class="container quiz-wrapper">
+    <!-- Tahap 1: Arahan Pengerjaan Kuis -->
+    <section id="stepIntro" class="card quiz-card">
+      <span class="badge">Tahap Persiapan</span>
+      <h1>Arahan Pengerjaan Kuis</h1>
+      <p>
+        Kuis ini terdiri dari <strong>8 pertanyaan situasional</strong> seputar kebiasaan belajarmu sehari-hari. Tidak ada jawaban benar atau salah.
+      </p>
+      <ul class="list-check">
+        <li>Pilih satu dari tiga jawaban yang paling sesuai dengan dirimu secara spontan.</li>
+        <li>Pastikan seluruh 8 pertanyaan terjawab sebelum mengirimkan jawaban.</li>
+        <li>Waktu pengerjaan rata-rata kurang dari 2 menit.</li>
+      </ul>
+      <button id="btnStartQuiz" class="btn btn-primary btn-lg btn-block">Mulai Soal Pertama</button>
+    </section>
+
+    <!-- Tahap 2: Pertanyaan Kuis 1 - 8 -->
+    <section id="stepQuiz" class="card quiz-card hidden">
+      <div class="quiz-header">
+        <span id="questionCounter" class="progress-text">Pertanyaan 1 dari 8</span>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 12.5%"></div>
+        </div>
+      </div>
+
+      <h2 id="questionText" class="question-title">Memuat pertanyaan...</h2>
+      <div id="optionsContainer" class="options-list"></div>
+      <p id="quizError" class="error-msg hidden">Silakan pilih salah satu jawaban terlebih dahulu.</p>
+
+      <div class="quiz-nav">
+        <button id="btnPrev" class="btn btn-outline" type="button">Sebelumnya</button>
+        <button id="btnNext" class="btn btn-primary" type="button">Selanjutnya</button>
+        <button id="btnSubmitQuiz" class="btn btn-primary hidden" type="button">Kirim Jawaban</button>
+      </div>
+    </section>
+
+    <!-- Tahap 3: Layar Apresiasi Penyelesaian -->
+    <section id="stepThanks" class="card quiz-card text-center hidden">
+      <div class="success-icon">✓</div>
+      <h1>Selamat! Kamu Telah Menyelesaikan Kuis</h1>
+      <p>
+        Seluruh 8 jawabanmu telah berhasil direkam. Klik tombol di bawah untuk melihat hasil analisis gaya belajar dominanmu.
+      </p>
+      <button id="btnGoToForm" class="btn btn-primary btn-lg btn-block">Lihat Hasil Gaya Belajarmu</button>
+    </section>
+
+    <!-- Tahap 4: Form Pengisian Nama Lengkap & Email -->
+    <section id="stepForm" class="card quiz-card hidden">
+      <span class="badge">Langkah Terakhir</span>
+      <h1>Isi Identitasmu Terlebih Dahulu</h1>
+      <p>Masukkan nama lengkap dan alamat email aktif untuk menampilkan hasil personalisasi gaya belajarmu.</p>
+
+      <form id="userForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Nama Lengkap</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Contoh: Fauzan Nurzaman" required />
+          <small id="nameError" class="error-msg hidden">Nama lengkap wajib diisi.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Alamat Email</label>
+          <input type="email" id="email" name="email" placeholder="Contoh: nama@email.com" required />
+          <small id="emailError" class="error-msg hidden">Masukkan format alamat email yang valid.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Tampilkan Hasil Saya</button>
+      </form>
+    </section>
+
+    <!-- Tahap 5: Hasil Akhir Gaya Belajar & Tips Praktis -->
+    <section id="stepResult" class="card quiz-card hidden">
+      <p class="greeting-text" id="resultGreeting">Halo!</p>
+      <span class="badge">Gaya Belajar Dominanmu</span>
+      <h1 id="resultTitle" class="result-heading">Visual</h1>
+      <p id="resultDescription" class="result-desc"></p>
+
+      <div class="score-summary">
+        <h3>Rincian Perolehan Skor</h3>
+        <div class="score-item">
+          <div class="score-label"><span>Visual</span><strong id="scoreVisual">0 / 8</strong></div>
+          <div class="progress-bar"><div id="barVisual" class="progress-fill visual-bg" style="width: 0%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label"><span>Auditori</span><strong id="scoreAuditori">0 / 8</strong></div>
+          <div class="progress-bar"><div id="barAuditori" class="progress-fill auditori-bg" style="width: 0%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label"><span>Kinestetik</span><strong id="scoreKinestetik">0 / 8</strong></div>
+          <div class="progress-bar"><div id="barKinestetik" class="progress-fill kinestetik-bg" style="width: 0%"></div></div>
+        </div>
+        <p id="tieBreakerNote" class="note-text hidden"></p>
+      </div>
+
+      <div class="tips-box">
+        <h3>Tips Belajar Praktis Untukmu</h3>
+        <ul id="resultTips" class="list-check"></ul>
+      </div>
+
+      <div class="result-actions">
+        <button id="btnRetake" class="btn btn-outline">Ulangi Kuis</button>
+        <a href="./index.html" class="btn btn-primary">Kembali ke Landing Page</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
